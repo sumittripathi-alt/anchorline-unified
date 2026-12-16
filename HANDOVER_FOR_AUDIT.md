@@ -34,14 +34,18 @@ Autonomous, news-driven **US equities paper-trading** platform. Paper only (Alpa
 - Alpaca: both accounts connected; R-01b (account starts with `PA`) passes for both; books use different accounts; margin ×1 / no-shorting verified; PILOT account clean (0 orders, 0 positions).
 - Feeds OK: SEC 8-K, SEC Form 4, CNBC, Alpaca/Benzinga (360 items), Business Wire, PR Newswire, FDA, Nasdaq halts, Fed releases, ECB FX. GlobeNewswire deliberately dropped (403 to bots).
 
-## 5. Open items (must fix before relying on it)
-1. **AI calls: 10/10 failed, reason "other"** (last hour). `GEMINI_API_KEY` is present. Error text is stored in table `ai_calls.error` — not yet read. Suspects: invalid/restricted key, model name, or calls made before the key existed. `OPENROUTER_API_KEY` was being added at handover time; needs a redeploy after saving.
-2. **Gmail not configured**: `GMAIL_ADDRESS`, `GMAIL_APP_PASSWORD` (16-char app password, 2FA on), `AUTHORIZED_SENDER` (only address allowed to change trading conditions — confirm it is Karthik's; template value `squad_1@pg27.mesaschool.co`), `REPORT_TO`, `PRACTICE_REPORT_TO`, optional `SEC_USER_AGENT` with a real contact. Practice daily report is scheduled 19:15 IST today and will not send until these exist.
-3. Optional keys: `FINNHUB_API_KEY`, `FRED_API_KEY` (earnings calendar, VIX/release dates).
-4. **Worker public URL** `https://anchorline-tick.sumit-tripathi.workers.dev` triggers a tick for anyone who visits it. Lease lock prevents overlap, but it should be closed: disable the workers.dev route (cron does not need it) or remove the `fetch` handler.
-5. **Rotate secrets** that were exposed in the build chat: `CRON_SECRET` (Vercel + Cloudflare must match), `ADMIN_PASSWORD`, both Alpaca paper key pairs.
-6. GitHub Actions backup scheduler: set repo secrets `SITE_URL` and `CRON_SECRET` (optional).
-7. UI copy on Health still says "cron-job.org every minute" — should say Cloudflare Worker.
+## 5. Fixed after first deploy (19:15–19:25 IST)
+- **AI 100% failing — two causes, both fixed.** (a) The Gemini key was pasted into Vercel with a line break → invalid HTTP header. New `secretEnv()` in `lib/env.ts` strips all whitespace from keys (Gemini, OpenRouter, Alpaca, Finnhub, FRED); test added. (b) `gemini-2.5-flash` was shut down on 16 Oct 2026 (Google deprecations page), so Gemini and OpenRouter both returned 404. Default and Vercel settings now `gemini-3.5-flash` / `google/gemini-3.5-flash`. AI calls now succeed.
+- Health page now shows the latest AI error (strictly redacted: quoted strings and any 20+ char token-like run replaced with ***). Before the stricter redaction shipped, a fragment of the old Gemini key was visible on public `/api/health` for a few minutes — **that key must be rotated**.
+- Cloudflare worker public URL (`*.workers.dev`) disabled; cron trigger does not need it.
+- Health / Why page copy now says "Cloudflare Worker" instead of cron-job.org.
+- Not changed by design: OpenRouter fallback still triggers only on 404/429/503 (per spec; test enforces that a bad key does not fall back).
+
+## 5b. Open items
+1. **Gmail not configured**: `GMAIL_ADDRESS`, `GMAIL_APP_PASSWORD`, `AUTHORIZED_SENDER` (confirm it is Karthik's; template `squad_1@pg27.mesaschool.co`), `REPORT_TO`, `PRACTICE_REPORT_TO`, `SEC_USER_AGENT`. The 16 Dec 19:15 IST Practice report could not send.
+2. **Rotate secrets** exposed during the build chat or on /api/health: Gemini key, `CRON_SECRET` (Vercel + Cloudflare must match), `ADMIN_PASSWORD`, both Alpaca paper key pairs.
+3. Optional: `FINNHUB_API_KEY`, `FRED_API_KEY`; GitHub Actions backup secrets `SITE_URL` + `CRON_SECRET`.
+4. Review: `/api/health` is public and returns operational detail (account suffixes, error text). Consider gating detail behind `ADMIN_PASSWORD`.
 
 ## 6. What to audit (suggested focus)
 - **Safety rails**: R-01 paper-URL guard, R-01b `PA` prefix check, account separation (G-18), margin/no-shorting checks — confirm no path can reach a live endpoint.
