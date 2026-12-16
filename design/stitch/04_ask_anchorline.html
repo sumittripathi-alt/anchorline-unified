@@ -1,0 +1,496 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anchorline Capital — Ask Anchorline</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#1E3A5F',
+        'emerald': '#059669',
+        'amber': '#D97706',
+        'crimson': '#DC2626',
+        'emerald-bright': '#22C55E',
+        'amber-bright': '#F59E0B',
+        'crimson-bright': '#F87171',
+        'emerald-ink': '#005137',
+        'emerald-tint': '#ECFDF5',
+        'emerald-dark-tint': '#132A1C',
+        'amber-ink': '#6E3900',
+        'amber-tint': '#FFFBEB',
+        'amber-dark-tint': '#2A1F0D',
+        'crimson-ink': '#93000B',
+        'crimson-tint': '#FEF2F2',
+        'crimson-dark-tint': '#2B1416',
+        'navy-tint': '#EBF1FF',
+        'navy-dark-tint': '#222226',
+        'light-primary': '#1E3A5F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBF1FF',
+        'light-on-primary-container': '#133155',
+        'light-surface': '#F6F7F9',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-subtle': '#F1F5F9',
+        'light-surface-hover': '#F8FAFC',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-secondary': '#475569',
+        'light-on-surface-muted': '#64748B',
+        'light-outline': '#E5E7EB',
+        'light-outline-strong': '#CBD5E1',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#09090B',
+        'dark-primary-container': '#222226',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-surface': '#0D0D0F',
+        'dark-surface-card': '#151517',
+        'dark-surface-subtle': '#1D1D21',
+        'dark-surface-hover': '#222226',
+        'dark-ask-card': '#18181B',
+        'dark-tick-inactive': '#2A2A2F',
+        'dark-on-surface': '#F5F5F7',
+        'dark-on-surface-secondary': '#A1A1AA',
+        'dark-on-surface-muted': '#71717A',
+        'dark-outline': '#26262A',
+        'dark-outline-strong': '#323238',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-xl': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'mono-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'drawer-enter': '220ms',
+        'drawer-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-[1024px] flex bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- PERSISTENT LEFT SIDEBAR (240px / w-60) -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-light-surface-card dark:bg-dark-surface-card border-r border-light-outline dark:border-dark-outline flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="px-lg pt-lg pb-md border-b border-light-outline dark:border-dark-outline flex flex-col gap-sm">
+          <div class="flex items-center gap-sm">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0 text-light-primary dark:text-dark-primary">
+              <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.75"></rect>
+              <path d="M7 16L12 7L17 16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M9 13.5H15" stroke="#059669" stroke-width="1.75" stroke-linecap="round"></path>
+            </svg>
+            <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface tracking-tight" data-design-text-token="headline-sm">Anchorline Capital</span>
+          </div>
+          <div class="flex items-center">
+            <span data-component-id="badge-paper-only" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle border border-light-outline dark:border-dark-outline text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+              <span class="w-xs h-xs rounded-full bg-emerald dark:bg-emerald-bright" aria-hidden="true"></span>
+              <span class="font-mono text-mono-xs" data-design-text-token="mono-xs">PAPER ONLY · ALPACA</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Role Switcher Dropdown -->
+        <div class="px-md py-md border-b border-light-outline dark:border-dark-outline">
+          <label for="role-switcher" class="sr-only">Active Governance Role</label>
+          <select id="role-switcher" class="w-full rounded bg-light-surface-subtle dark:bg-dark-surface-subtle border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md py-xs px-sm focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+            <option value="cio" selected>Karthik — Investment Head (CIO)</option>
+            <option value="owner">Mr Anand — Owner</option>
+            <option value="family">Family Rep — FAM-01</option>
+          </select>
+        </div>
+
+        <!-- Grouped Navigation -->
+        <nav aria-label="Primary Navigation" class="px-md py-lg flex flex-col gap-lg">
+          <!-- Group: Command -->
+          <div class="flex flex-col gap-xs">
+            <span class="px-sm font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-secondary" data-design-text-token="label-sm">Command</span>
+            <a href="#overview" class="flex items-center gap-sm px-sm py-sm rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-hover dark:hover:bg-dark-surface-hover hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Overview</span>
+            </a>
+            <a href="#ai-signals" class="flex items-center justify-between px-sm py-sm rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-hover dark:hover:bg-dark-surface-hover hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bolt</span>
+                <span data-design-text-token="label-lg">AI Signals</span>
+              </span>
+              <span class="font-mono text-mono-xs px-xs rounded bg-light-surface-subtle dark:bg-dark-surface-subtle text-light-on-surface-secondary dark:text-dark-on-surface-secondary tabular-nums" data-design-text-token="mono-xs">6</span>
+            </a>
+            <a href="#trades-theses" class="flex items-center gap-sm px-sm py-sm rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-hover dark:hover:bg-dark-surface-hover hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">candlestick_chart</span>
+              <span data-design-text-token="label-lg">Trades &amp; Theses</span>
+            </a>
+            <a href="#daily-digest" class="flex items-center gap-sm px-sm py-sm rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-hover dark:hover:bg-dark-surface-hover hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">summarize</span>
+              <span data-design-text-token="label-lg">Daily Digest</span>
+            </a>
+          </div>
+
+          <!-- Group: Governance -->
+          <div class="flex flex-col gap-xs">
+            <span class="px-sm font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-secondary" data-design-text-token="label-sm">Governance</span>
+            <a href="#trust-layer" class="flex items-center gap-sm px-sm py-sm rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-hover dark:hover:bg-dark-surface-hover hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-lg">Trust Layer</span>
+            </a>
+            <a href="#sources-learning" class="flex items-center gap-sm px-sm py-sm rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-hover dark:hover:bg-dark-surface-hover hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-lg">Sources &amp; Learning</span>
+            </a>
+            <a href="#rules-feedback" class="flex items-center gap-sm px-sm py-sm rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-hover dark:hover:bg-dark-surface-hover hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">gavel</span>
+              <span data-design-text-token="label-lg">Rules &amp; Feedback</span>
+            </a>
+            <a href="#reports-export" class="flex items-center gap-sm px-sm py-sm rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-hover dark:hover:bg-dark-surface-hover hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">description</span>
+              <span data-design-text-token="label-lg">Reports &amp; Export</span>
+            </a>
+          </div>
+
+          <!-- Group: Operations -->
+          <div class="flex flex-col gap-xs">
+            <span class="px-sm font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-secondary" data-design-text-token="label-sm">Operations</span>
+            <a href="#system-health" class="flex items-center gap-sm px-sm py-sm rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-hover dark:hover:bg-dark-surface-hover hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">monitor_heart</span>
+              <span data-design-text-token="label-lg">System Health</span>
+            </a>
+            <a href="#costs-roi" class="flex items-center gap-sm px-sm py-sm rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-hover dark:hover:bg-dark-surface-hover hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">payments</span>
+              <span data-design-text-token="label-lg">Costs &amp; ROI</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Pinned Bottom-Left Ask AI Widget + Profile Footer -->
+      <div class="p-md flex flex-col gap-md">
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-primary-container dark:bg-dark-ask-card border border-light-primary dark:border-dark-outline-strong dark:shadow-[inset_0_1px_0_0_rgba(34,197,94,0.35)] rounded-md p-md flex flex-col gap-sm">
+          <header class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-emerald-bright" aria-hidden="true">auto_awesome</span>
+            <h3 class="font-headline text-headline-sm text-light-on-primary-container dark:text-dark-on-surface" data-design-text-token="headline-sm">Real-time answers</h3>
+          </header>
+          <div>
+            <p class="font-body text-body-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="body-sm">Active workspace</p>
+          </div>
+          <footer>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary opacity-95">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Ask Anchorline</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- User Profile Footer -->
+        <div class="pt-sm border-t border-light-outline dark:border-dark-outline flex items-center gap-sm px-xs">
+          <div class="w-3xl h-3xl rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center font-label text-label-md shrink-0">
+            <span data-design-text-token="label-md">K</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Karthik · CIO</span>
+            <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-secondary" data-design-text-token="label-sm">Coimbatore · 14 Families</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP HEADER BAR (60px / h-16) -->
+      <header class="h-16 shrink-0 bg-light-surface-card dark:bg-dark-surface-card border-b border-light-outline dark:border-dark-outline px-lg flex items-center justify-between gap-sm sticky top-0 z-20">
+        <div class="flex items-center gap-sm shrink-0">
+          <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap" data-design-text-token="headline-md">Ask Anchorline</h1>
+
+          <span data-component-id="badge-market-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-emerald-tint dark:bg-emerald-dark-tint text-emerald-ink dark:text-emerald-bright whitespace-nowrap shrink-0">
+            <span class="w-sm h-sm rounded-full bg-emerald dark:bg-emerald-bright dark:shadow-[0_0_12px_rgba(34,197,94,0.65)]" aria-hidden="true"></span>
+            <span class="font-mono text-mono-xs" data-design-text-token="mono-xs">Market Open · US Equities</span>
+          </span>
+
+          <div class="inline-flex items-center rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle p-xs border border-light-outline dark:border-dark-outline shrink-0" role="group" aria-label="Book Switcher">
+            <button type="button" class="px-sm py-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface font-mono text-mono-xs shadow-sm whitespace-nowrap">
+              <span data-design-text-token="mono-xs">PILOT (P)</span>
+            </button>
+            <button type="button" class="px-sm py-xs rounded-full text-light-on-surface-secondary dark:text-dark-on-surface-secondary font-mono text-mono-xs hover:text-light-on-surface whitespace-nowrap">
+              <span data-design-text-token="mono-xs">PRACTICE (X)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <button type="button" class="inline-flex items-center gap-sm px-sm py-xs rounded bg-light-surface-subtle dark:bg-dark-surface-subtle border border-light-outline dark:border-dark-outline text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-hover whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">search</span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Search</span>
+            <kbd class="font-mono text-mono-xs px-xs rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-secondary dark:text-dark-on-surface-secondary">⌘K</kbd>
+          </button>
+
+          <button id="theme-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-3xl h-3xl rounded bg-light-surface-card dark:bg-dark-primary-container text-light-on-surface-secondary dark:text-dark-on-primary-container border border-light-outline dark:border-dark-outline-strong hover:bg-light-surface-hover shrink-0 transition-colors duration-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-xs px-sm py-xs rounded bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline hover:bg-light-surface-hover whitespace-nowrap shrink-0 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary" aria-hidden="true">download</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Export</span>
+          </button>
+
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-emerald-tint dark:bg-emerald-dark-tint text-emerald-ink dark:text-emerald-bright border border-light-outline dark:border-dark-outline whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">shield</span>
+            <span class="font-mono text-mono-xs" data-design-text-token="mono-xs">0 Breaches · Paper Guard ON</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- ASK ANCHORLINE 2-COLUMN WORKSPACE -->
+      <div class="flex-1 flex min-h-0">
+
+        <!-- INNER LEFT COLUMN (220px / w-56) -->
+        <aside aria-label="AI Channels and Guardrails" class="w-56 shrink-0 bg-light-surface-card dark:bg-dark-surface-card border-r border-light-outline dark:border-dark-outline p-md flex flex-col justify-between gap-lg">
+          <div class="flex flex-col gap-sm">
+            <span class="px-sm font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-secondary" data-design-text-token="label-sm">Channels</span>
+            <ul class="flex flex-col gap-xs">
+              <li>
+                <button type="button" data-channel="exec" class="channel-btn w-full text-left px-sm py-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md transition-colors duration-state-change">
+                  <span data-design-text-token="label-md"># Executive Brief</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" data-channel="trades" class="channel-btn w-full text-left px-sm py-sm rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-hover dark:hover:bg-dark-surface-hover font-label text-label-md transition-colors duration-state-change">
+                  <span data-design-text-token="label-md"># Trades &amp; Theses</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" data-channel="risk" class="channel-btn w-full text-left px-sm py-sm rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-hover dark:hover:bg-dark-surface-hover font-label text-label-md transition-colors duration-state-change">
+                  <span data-design-text-token="label-md"># Risk &amp; Rules</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" data-channel="trust" class="channel-btn w-full text-left px-sm py-sm rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-hover dark:hover:bg-dark-surface-hover font-label text-label-md transition-colors duration-state-change">
+                  <span data-design-text-token="label-md"># Source Trust</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" data-channel="quiet" class="channel-btn w-full text-left px-sm py-sm rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-hover dark:hover:bg-dark-surface-hover font-label text-label-md transition-colors duration-state-change">
+                  <span data-design-text-token="label-md"># Quiet Days</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Guardrail Badge Card -->
+          <div class="rounded-md bg-light-surface-subtle dark:bg-dark-surface-subtle border border-light-outline dark:border-dark-outline p-md flex flex-col gap-sm">
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-headline-sm text-light-primary dark:text-dark-primary" aria-hidden="true">lock</span>
+              <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Read-Only Grounded AI</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="body-sm">
+              Answers strictly from live database records with trade IDs &amp; links. Cannot modify rules or place trades (Karthik email only).
+            </p>
+          </div>
+        </aside>
+
+        <!-- MAIN CHAT CANVAS -->
+        <main class="flex-1 min-w-0 flex flex-col justify-between p-2xl gap-xl max-w-4xl mx-auto w-full">
+
+          <!-- Conversation Stream -->
+          <div id="chat-stream" class="flex flex-col gap-xl">
+
+            <!-- User Message Bubble -->
+            <div class="flex justify-end">
+              <div class="max-w-xl rounded-lg bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-lg py-md shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+                <p class="font-body text-body-md" data-design-text-token="body-md">
+                  Why did we pass on TSLA today and what changed after Karthik&#39;s email?
+                </p>
+              </div>
+            </div>
+
+            <!-- Structured AI Response Card -->
+            <article data-component-id="card-ai-response" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] flex flex-col gap-lg">
+              <header class="flex items-center justify-between gap-sm pb-md border-b border-light-outline dark:border-dark-outline">
+                <div class="flex items-center gap-sm">
+                  <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-emerald-bright" aria-hidden="true">auto_awesome</span>
+                  <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Anchorline Governance Assistant</span>
+                </div>
+                <span class="font-mono text-mono-xs text-light-on-surface-muted dark:text-dark-on-surface-secondary tabular-nums" data-design-text-token="mono-xs">Grounded · 19:15 IST</span>
+              </header>
+
+              <!-- Numbered Section 1 -->
+              <section class="flex flex-col gap-xs">
+                <div class="flex items-center gap-sm flex-wrap">
+                  <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary font-semibold" data-design-text-token="mono-sm">1.</span>
+                  <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">TSLA Near-Miss</h2>
+                  <span class="font-mono text-mono-xs px-sm py-xs rounded-full bg-crimson-tint dark:bg-crimson-dark-tint text-crimson-ink dark:text-crimson-bright" data-design-text-token="mono-xs">Score 61/100 — Vetoed</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary pl-lg" data-design-text-token="body-md">
+                  Rejected by <span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">R-14 Earnings Blackout</span> and low source trust (<span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">0.41</span>).
+                </p>
+              </section>
+
+              <!-- Numbered Section 2 -->
+              <section class="flex flex-col gap-xs">
+                <div class="flex items-center gap-sm flex-wrap">
+                  <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary font-semibold" data-design-text-token="mono-sm">2.</span>
+                  <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Karthik Config v3 (Effective 10:15 AM ET)</h2>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary pl-lg" data-design-text-token="body-md">
+                  Max single-stock cap lowered <span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">10% → 7%</span>; <span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">Energy</span> sector blocked; NVDA auto-trimmed from <span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">8.9% → 7.0%</span>.
+                </p>
+              </section>
+
+              <!-- Numbered Section 3: Citations -->
+              <section class="flex flex-col gap-sm pt-sm border-t border-light-outline dark:border-dark-outline">
+                <div class="flex items-center gap-sm">
+                  <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary font-semibold" data-design-text-token="mono-sm">3.</span>
+                  <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Citations</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-sm pl-lg">
+                  <a href="#trade-p-t011" class="inline-flex items-center px-sm py-xs rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-mono text-mono-xs hover:opacity-90 transition-opacity duration-state-change" data-design-text-token="mono-xs">[P-T011]</a>
+                  <a href="#sec-8k" class="inline-flex items-center px-sm py-xs rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-mono text-mono-xs hover:opacity-90 transition-opacity duration-state-change" data-design-text-token="mono-xs">[SEC 8-K Link ↗]</a>
+                  <a href="#config-v3" class="inline-flex items-center px-sm py-xs rounded bg-light-surface-subtle dark:bg-dark-surface-subtle border border-light-outline dark:border-dark-outline text-light-on-surface-secondary dark:text-dark-on-surface-secondary font-mono text-mono-xs hover:bg-light-surface-hover transition-colors duration-state-change" data-design-text-token="mono-xs">[Config v3]</a>
+                </div>
+              </section>
+            </article>
+
+          </div>
+
+          <!-- BOTTOM COMPOSER: QUICK-PROMPT CHIPS + INPUT BAR -->
+          <div class="flex flex-col gap-md pt-md border-t border-light-outline dark:border-dark-outline">
+            <!-- Quick-Prompt Chips -->
+            <div class="flex flex-wrap items-center gap-sm" role="group" aria-label="Quick Prompts">
+              <button type="button" class="quick-chip px-md py-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-hover font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Explain today&#39;s quiet day</span>
+              </button>
+              <button type="button" class="quick-chip px-md py-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-hover font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Which sources lost trust?</span>
+              </button>
+              <button type="button" class="quick-chip px-md py-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-hover font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Compare Anand Mode vs Pilot</span>
+              </button>
+              <button type="button" class="quick-chip px-md py-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-hover font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Show daily AI spend in ₹</span>
+              </button>
+            </div>
+
+            <!-- Input Bar -->
+            <form id="ask-form" class="flex items-center gap-sm bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-sm shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+              <label for="ask-input" class="sr-only">Ask anything about the portfolio</label>
+              <input id="ask-input" type="text" placeholder="Ask anything about the portfolio..." class="flex-1 bg-transparent border-0 px-sm py-xs font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted focus:ring-0">
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" aria-label="Send question" class="inline-flex items-center justify-center gap-xs px-lg py-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 transition-opacity duration-state-change">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Send</span>
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_upward</span>
+              </button>
+            </form>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Theme toggle
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-icon');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          const isDark = htmlEl.classList.toggle('dark');
+          themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      // Channel switcher
+      const channelBtns = document.querySelectorAll('.channel-btn');
+      channelBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          channelBtns.forEach(function (b) {
+            b.className = 'channel-btn w-full text-left px-sm py-sm rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-hover dark:hover:bg-dark-surface-hover font-label text-label-md transition-colors duration-state-change';
+          });
+          btn.className = 'channel-btn w-full text-left px-sm py-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md transition-colors duration-state-change';
+        });
+      });
+
+      // Quick-prompt chips populate input
+      const askInput = document.getElementById('ask-input');
+      document.querySelectorAll('.quick-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          if (askInput) {
+            askInput.value = chip.textContent.trim();
+            askInput.focus();
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
