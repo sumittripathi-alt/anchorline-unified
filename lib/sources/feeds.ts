@@ -8,7 +8,7 @@ import { etToUtc } from "../time";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function guarded(channel: string, fn: () => Promise<number>): Promise<{ channel: string; added: number; error?: string }> {
+export async function guarded(channel: string, fn: () => Promise<number>): Promise<{ channel: string; added: number; error?: string }> {
   try {
     const added = await fn();
     await markSource(channel, true, added);
@@ -48,7 +48,7 @@ export function ingestAlpacaNews() {
 }
 
 // ---------------- SEC EDGAR 8-K ----------------
-async function cikMap(): Promise<Record<string, { ticker: string; title: string }>> {
+export async function cikMap(): Promise<Record<string, { ticker: string; title: string }>> {
   const c = await kvGet<Record<string, { ticker: string; title: string }>>("sec:cikmap");
   if (c && Date.now() - new Date(c.updatedAt).getTime() < 24 * 3600_000) return c.value;
   const raw = JSON.parse(await fetchText("https://www.sec.gov/files/company_tickers.json", { "User-Agent": secUserAgent() }, 20000)) as Record<string, { cik_str: number; ticker: string; title: string }>;

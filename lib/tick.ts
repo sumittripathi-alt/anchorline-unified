@@ -7,6 +7,7 @@ import { seedOnce } from "./seed";
 import { getCalendar } from "./alpaca/data";
 import { getClock, paperGuard } from "./alpaca/client";
 import { ingestAlpacaNews, ingestEdgar8k, ingestEdgarForm4, ingestCnbcEarnings, ingestWires, ingestFda, ingestFed, ingestHalts } from "./sources/feeds";
+import { ingestSec13d, ingestAntitrust, ingestClinicalTrials, refreshTreasury, refreshUsaspending } from "./sources/extra";
 import { finnhubWatchlist, ingestFinnhubNews, refreshEarningsCalendar, refreshFx, refreshMacro } from "./sources/context";
 import { clusterNew, produceSignals } from "./pipeline/signals";
 import { runBook } from "./pipeline/books";
@@ -95,6 +96,11 @@ export async function runTick(src: string, opts: { books?: string[] } = {}) {
         withTimeout(every("fx", 360, () => refreshFx()), T, "fx"),
         withTimeout(every("earnings", 60, () => refreshEarningsCalendar()), T, "earnings"),
         withTimeout(every("macro", 10, () => refreshMacro(cfg.vix_risk_off)), T, "macro"),
+        withTimeout(every("sec_13d", marketOpen ? 5 : 20, () => ingestSec13d()), T, "sec_13d"),
+        withTimeout(every("antitrust", 15, () => ingestAntitrust()), T, "antitrust"),
+        withTimeout(every("clinical_trials", 30, () => ingestClinicalTrials()), T, "clinical_trials"),
+        withTimeout(every("treasury", 180, () => refreshTreasury()), T, "treasury"),
+        withTimeout(every("usaspending", 360, () => refreshUsaspending()), T, "usaspending"),
       ]);
       return r.map((x) => (x.status === "fulfilled" ? x.value : { error: (x.reason as Error)?.message }));
     });

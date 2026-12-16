@@ -2,7 +2,7 @@
 
 export const POSITIVE_TYPES = [
   "earnings_beat", "guidance_raise", "mna_target", "fda_approval", "contract_win", "buyback",
-  "dividend_increase", "product_launch", "analyst_upgrade", "exec_appointment", "other_positive",
+  "dividend_increase", "product_launch", "analyst_upgrade", "exec_appointment", "activist_stake", "other_positive",
 ] as const;
 export const NEGATIVE_TYPES = [
   "earnings_miss", "guidance_cut", "offering_dilution", "fda_rejection", "exec_departure",
@@ -13,13 +13,13 @@ export type EventType = (typeof EVENT_TYPES)[number];
 
 export const DEFAULT_WEIGHTS: Record<string, number> = {
   earnings_beat: 0.8, guidance_raise: 0.9, mna_target: 0.9, fda_approval: 0.9, contract_win: 0.6, buyback: 0.5,
-  dividend_increase: 0.4, product_launch: 0.3, analyst_upgrade: 0.3, exec_appointment: 0.2, other_positive: 0.3,
+  dividend_increase: 0.4, product_launch: 0.3, analyst_upgrade: 0.3, exec_appointment: 0.2, activist_stake: 0.6, other_positive: 0.3,
 };
 
 export const EVENT_LABEL: Record<string, string> = {
   earnings_beat: "Earnings beat", guidance_raise: "Guidance raised", mna_target: "Takeover target", fda_approval: "FDA approval",
   contract_win: "Contract win", buyback: "Buyback", dividend_increase: "Dividend increase", product_launch: "Product launch",
-  analyst_upgrade: "Analyst upgrade", exec_appointment: "Executive appointment", other_positive: "Other positive",
+  analyst_upgrade: "Analyst upgrade", exec_appointment: "Executive appointment", activist_stake: "Activist stake (13D)", other_positive: "Other positive",
   earnings_miss: "Earnings miss", guidance_cut: "Guidance cut", offering_dilution: "Share offering", fda_rejection: "FDA rejection",
   exec_departure: "Executive departure", legal_regulatory_negative: "Legal/regulatory", analyst_downgrade: "Analyst downgrade",
   other_negative: "Other negative", neutral: "Neutral",
@@ -59,6 +59,7 @@ const LEXICON: Rule[] = [
   { re: /\b(beats?|tops?|exceeds?|surpass(es)?|above) (analyst |consensus |wall street )?(estimates|expectations|consensus)\b|\brecord (quarterly )?(revenue|sales|earnings)\b/i, type: "earnings_beat", dir: "positive", mat: 4 },
   { re: /\b(miss(es)?|falls? short of|below) (analyst |consensus )?(estimates|expectations|consensus)\b|\b(net )?loss widens\b/i, type: "earnings_miss", dir: "negative", mat: 4 },
   { re: /\b(public offering|proposed offering|at-the-market|registered direct offering|private placement|prices? .{0,30}offering)\b/i, type: "offering_dilution", dir: "negative", mat: 3 },
+  { re: /\bSchedule 13D\b|\bactivist (investor|stake|fund)\b/i, type: "activist_stake", dir: "positive", mat: 4 },
   { re: /\b(share (re)?purchase|buyback|repurchase program)\b/i, type: "buyback", dir: "positive", mat: 3 },
   { re: /\b(raises?|increases?|boosts?) (its |the |quarterly )?(cash )?dividend\b|\bspecial dividend\b/i, type: "dividend_increase", dir: "positive", mat: 2 },
   { re: /\b(awarded|wins?|secures?|selected for|lands?) .{0,40}(contract|order|deal)\b|\bcontract (award|win)\b/i, type: "contract_win", dir: "positive", mat: 3 },
@@ -81,6 +82,10 @@ export function rulesRead(input: { channel: string; headline: string; body: stri
   const findQuote = (re: RegExp) => (sents.find((s) => re.test(s)) || input.headline).slice(0, 300);
   const isRumour = RUMOUR.test(input.headline) || RUMOUR.test(text.slice(0, 600));
   const base = { is_new_information: true, is_rumour: isRumour, primary_ticker: input.tickers[0] ?? null, confidence: 0.55 };
+
+  // Schedule 13D: an investor crossing 5% who may seek to influence the company
+  if (input.channel === "sec_13d")
+    return { ...base, event_type: "activist_stake", direction: "positive", materiality: 4, key_quote: (sents[0] || input.headline).slice(0, 300), what_would_invalidate: "The filer is passive (should have filed 13G) or the stake is being reduced." };
 
   // 8-K item map
   if (input.channel === "sec_8k" && input.items?.length) {

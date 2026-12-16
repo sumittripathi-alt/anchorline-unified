@@ -48,6 +48,7 @@ Given a verified news catalyst, verbatim quote, and market snapshot, return STRI
 - bearCase: thesis, 2-3 concrete downside/execution risks (gap fade, priced-in move, sector drag, 3-day horizon risk), riskSeverity (low|medium|high)
 - synthesis: verdict (PROCEED|CAUTION|REJECT), confidenceDelta (-8 to +8 integer adjustment to base score), summary, whatIfNothing (1-2 sentences explaining expected opportunity cost vs. capital preservation if we pass)
 
+If "fundamentals" (latest SEC XBRL filing: revenue, netIncome, cash, longTermDebt in USD, asOf date) is present, you may use it to judge whether the catalyst is material relative to the company's size; if it is null, do not assume any figures.
 Never invent numbers not present in the input. Keep every field crisp and institutional.`;
 
 export function deterministicDebateFallback(input: {
@@ -113,6 +114,8 @@ export async function runAdversarialDebate(input: {
   baseScore: number;
   priceChangePct?: number | null;
   vix?: number | null;
+  /** Latest SEC-filed financials (XBRL), or null when unavailable. */
+  fundamentals?: { asOf: string | null; revenue: number | null; netIncome: number | null; cash: number | null; longTermDebt: number | null } | null;
   /** false → skip the model entirely and use the deterministic committee (AI flag off / rules-only mode). */
   aiEnabled?: boolean;
 }): Promise<{ debate: DebateOutput; mode: "ai" | "deterministic"; costUsd: number; debateId: number | null }> {
@@ -125,6 +128,7 @@ export async function runAdversarialDebate(input: {
     baseScore: Number(input.baseScore.toFixed(1)),
     priceChangePct: input.priceChangePct ?? null,
     vix: input.vix ?? null,
+    fundamentals: input.fundamentals ?? null,
     headline: input.headline,
     verifiedQuote: input.quote,
   });
@@ -133,7 +137,7 @@ export async function runAdversarialDebate(input: {
     ? ({ ok: false, error: "ai disabled", cost: 0 } as const)
     : await generateJson({
     purpose: "debate",
-    promptVersion: "debate-v1",
+    promptVersion: "debate-v2",
     system: DEBATE_SYSTEM,
     user: userPrompt,
     schema: DebateSchema,

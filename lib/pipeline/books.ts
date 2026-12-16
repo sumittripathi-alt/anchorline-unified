@@ -20,6 +20,7 @@ import { writeReason } from "./writers";
 import { secUserAgent } from "../env";
 import { safeAudit } from "../audit/ledger";
 import { linkDebate } from "../ai/debate";
+import { regulatoryCaution } from "../sources/extra";
 
 export type BookCtx = { cfg: PilotConfig; configVersion: number; cal: CalDay[]; flags: Record<string, boolean>; marketOpen: boolean; riskOff: boolean };
 type Trade = typeof schema.trades.$inferSelect;
@@ -284,6 +285,8 @@ async function tryEntries(book: Book, ctx: BookCtx, acct: AcctState, end: string
     if (!snap?.price) { await fail(s.id, "R-13", "no live quote"); continue; }
     const halt = await recentHalt(s.ticker, 30);
     if (halt) { await fail(s.id, "R-13", `trading halt (${halt.code}) at ${halt.haltedAt.toISOString()}`); continue; }
+    const caution = await regulatoryCaution(s.ticker);
+    if (caution) { await fail(s.id, "R-X10", `regulatory caution until ${caution.until.slice(0, 10)}: ${caution.source} — ${caution.title.slice(0, 140)} (${caution.url})`); continue; }
     if (staleQuoteBlocks(snap.tradeAt ? minutesAgo(snap.tradeAt) : null, nowMin - openMin)) { await fail(s.id, "R-13", `no trades for ${Math.round(minutesAgo(snap.tradeAt))} min — possible halt (proxy check)`); continue; }
     const move = snap.prevClose ? (snap.price / snap.prevClose - 1) * 100 : 0;
     if (move > 12) { await fail(s.id, "R-CH", `already up ${move.toFixed(1)}% — chasing`); continue; }

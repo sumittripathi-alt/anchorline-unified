@@ -47,6 +47,18 @@ Autonomous, news-driven **US equities paper-trading** platform. Paper only (Alpa
 3. Optional: `FINNHUB_API_KEY`, `FRED_API_KEY`; GitHub Actions backup secrets `SITE_URL` + `CRON_SECRET`.
 4. Review: `/api/health` is public and returns operational detail (account suffixes, error text). Consider gating detail behind `ADMIN_PASSWORD`.
 
+## 5c. New free sources (added 19:58–20:20 IST, `lib/sources/extra.ts`)
+| Channel | Role | What it does |
+|---|---|---|
+| `sec_13d` | trade (Tier A) | SEC Schedule 13D (new activist stakes > 5%, amendments skipped) → event type `activist_stake` (weight 0.6, MULTI_DAY). Both form spellings (`SCHEDULE 13D`, legacy `SC 13D`). Polled every 5 min in market hours. |
+| `antitrust` | gate | FTC competition + DOJ Antitrust Division press feeds. A company named in a challenge / lawsuit / charge → **R-X10**: no new buys for 5 days. |
+| `clinical_trials` | gate | ClinicalTrials.gov v2: industry Phase 2/3 trials TERMINATED / SUSPENDED / WITHDRAWN in the last 3 days, sponsor name-matched → **R-X10** for 3 days. |
+| `treasury` | context | US Treasury daily par yield curve (3m/2y/10y/30y, 10y–2y spread, inversion) → kv `macro:treasury`. |
+| `usaspending` | context | $100M+ federal contract awards, last 7 days → kv `context:awards`. Never a trade reason (lags announcements). |
+| XBRL | debate | SEC `companyconcept` revenue / net income / cash / long-term debt, cached 24 h, 6 s budget, passed to the Bull/Bear debate (`debate-v2`). |
+Audit focus: name-matching false positives in R-X10 (it can only block buys, never cause one); 13D pairing logic; debate still bounded ±8.
+Deliberately not added: Wikipedia pageviews (ticker→article mapping error-prone), FMP (key + 250/day; SEC XBRL covers it).
+
 ## 6. What to audit (suggested focus)
 - **Safety rails**: R-01 paper-URL guard, R-01b `PA` prefix check, account separation (G-18), margin/no-shorting checks — confirm no path can reach a live endpoint.
 - **AI bounds**: `lib/pipeline/signals.ts` + `lib/ai/debate.ts` — debate delta clamped to [-8, +8], NaN→0, cannot bypass rules; deterministic fallback when AI fails.

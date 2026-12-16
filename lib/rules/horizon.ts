@@ -8,7 +8,7 @@ export type Horizon = "INTRADAY" | "MULTI_DAY";
 export const HORIZON_DEFAULT: Record<string, Horizon> = {
   analyst_upgrade: "INTRADAY", product_launch: "INTRADAY", exec_appointment: "INTRADAY", other_positive: "INTRADAY",
   earnings_beat: "MULTI_DAY", guidance_raise: "MULTI_DAY", mna_target: "MULTI_DAY", fda_approval: "MULTI_DAY",
-  contract_win: "MULTI_DAY", buyback: "MULTI_DAY", dividend_increase: "MULTI_DAY",
+  contract_win: "MULTI_DAY", buyback: "MULTI_DAY", dividend_increase: "MULTI_DAY", activist_stake: "MULTI_DAY",
 };
 export type CalRow = { type: string; n: number; median1d: number | null; median2d: number | null; median3d: number | null };
 export type HorizonPick = { horizon: Horizon; basis: string };

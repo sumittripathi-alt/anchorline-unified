@@ -8,6 +8,7 @@ import { bandAfterDowngrades } from "../rules/gates";
 import { horizonFor, type CalRow } from "../rules/horizon";
 import { ambiguousTickerOk, isAmbiguousTicker, writtenAsTicker } from "../rules/tickers";
 import { rulesRead, quoteFound, INJECTION_RE, POSITIVE_TYPES, DEFAULT_WEIGHTS, family, type EventRead } from "../rules/read";
+import { fundamentals } from "../sources/extra";
 import { scoreSignal, bandFor, biggestGap, NEAR_MISS_BAND, type Band } from "../rules/score";
 import { generateJson, MODEL_ID } from "../ai/client";
 import { runAdversarialDebate, boundedDelta, linkDebate } from "../ai/debate";
@@ -116,6 +117,7 @@ export function publisherOf(it: { channel: string; author: string | null; publis
   }
   if (["prnewswire", "businesswire", "globenewswire"].includes(it.channel)) return it.tickers?.[0] ? `issuer ${it.tickers[0]}` : null;
   if (it.channel === "sec_8k") return it.author || null;
+  if (it.channel === "sec_13d") return it.author ? `13D filer ${it.author}` : null;
   if (it.channel === "finnhub") return it.publisher || null;
   return null;
 }
@@ -318,10 +320,13 @@ export async function produceSignals(ctx: SignalCtx, maxReads = 20, budgetMs = 2
     let debateInfo: { id: number | null; verdict: string; delta: number; mode: string; baseScore: number } | null = null;
     if (parts.total >= DEBATE_MIN_SCORE && primarySrc.status !== "red_flag") {
       try {
+        // SEC XBRL financials (cached 24 h, 6 s budget) give the debate the company's size; null on any failure.
+        const fin = useAi ? await fundamentals(ev.ticker).catch(() => null) : null;
         const d = await runAdversarialDebate({
           ticker: ev.ticker, company: u.asset.name, headline: item.headline, quote: read.key_quote ?? item.headline,
           eventType: read.event_type, sourceKey: primarySrc.key, sourceTrust: trust, baseScore: parts.total,
           priceChangePct: movePct, vix: macro?.vix ?? null, aiEnabled: useAi,
+          fundamentals: fin ? { asOf: fin.asOf, revenue: fin.revenue, netIncome: fin.netIncome, cash: fin.cash, longTermDebt: fin.longTermDebt } : null,
         });
         const delta = boundedDelta(d.debate.synthesis.confidenceDelta);
         const baseScore = parts.total;
