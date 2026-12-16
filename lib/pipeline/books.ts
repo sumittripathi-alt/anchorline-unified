@@ -260,7 +260,9 @@ async function tryEntries(book: Book, ctx: BookCtx, acct: AcctState, end: string
     const lastDay = today === end;
     const closeMin = hhmmToMin(day.close);
     const latest = Math.min(hhmmToMin(ctx.cfg.no_new_entries_after_et), closeMin - 60, lastDay ? hhmmToMin("13:00") : 9999);
-    if (nowMin < openMin + 5 || nowMin > latest) { await fail(s.id, "R-09", `outside entry window (${Math.floor((openMin + 5) / 60)}:${String((openMin + 5) % 60).padStart(2, "0")}–${Math.floor(latest / 60)}:${String(latest % 60).padStart(2, "0")} ET)`); continue; }
+    // R-09 is a timing gate: outside the window the signal WAITS (no verdict stored), so pre-market news is bought at 9:35 ET
+    // and an after-15:00 candidate is reconsidered in the next session's first hour. Recording a block here would consume it.
+    if (nowMin < openMin + 5 || nowMin > latest) continue;
     if (ctx.cfg.flatten_all_by && new Date(ctx.cfg.flatten_all_by) <= new Date(Date.now() + 30 * 60000)) { await fail(s.id, "R-X8", "flatten-all deadline in force"); continue; }
     // R-05 / R-06 / R-U5
     const active = await db().select().from(schema.trades).where(and(eq(schema.trades.bookId, id), inArray(schema.trades.status, ["pending_entry", "open", "closing"])));
