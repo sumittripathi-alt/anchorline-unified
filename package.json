@@ -12,7 +12,8 @@
     "calibrate": "tsx scripts/calibrate.ts",
     "integration": "tsx scripts/integration-practice.ts",
     "rehearsal": "tsx scripts/grader-rehearsal.ts",
-    "tick": "tsx scripts/tick-local.ts"
+    "tick": "tsx scripts/tick-local.ts",
+    "vercel-build": "drizzle-kit push && next build"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",
