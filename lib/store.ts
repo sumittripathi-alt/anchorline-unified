@@ -118,7 +118,21 @@ export async function ensureBooks() {
 export async function getBooks(): Promise<Book[]> {
   const rows = await db().select().from(schema.books).orderBy(schema.books.id);
   if (!rows.length) { await ensureBooks(); return getBooks(); }
-  return rows;
+  // Explicit env overrides win over the dates seeded at first run (e.g. moving the Pilot start earlier).
+  let changed = false;
+  for (const b of rows) {
+    const pre = b.id === "P" ? "PILOT" : "PRACTICE";
+    const start = process.env[`${pre}_START_DATE`]?.trim(); const end = process.env[`${pre}_END_DATE`]?.trim();
+    const set: Partial<Pick<Book, "startDate" | "endDate">> = {};
+    if (start && /^\d{4}-\d{2}-\d{2}$/.test(start) && start !== b.startDate) set.startDate = start;
+    if (end && /^\d{4}-\d{2}-\d{2}$/.test(end) && end !== b.endDate) set.endDate = end;
+    if (Object.keys(set).length) {
+      await db().update(schema.books).set(set).where(eq(schema.books.id, b.id));
+      await audit("system", "book_dates_override", { book: b.id, from: { start: b.startDate, end: b.endDate }, to: set });
+      changed = true;
+    }
+  }
+  return changed ? db().select().from(schema.books).orderBy(schema.books.id) : rows;
 }
 
 /** Effective end date: the pilot book's end can be extended by Karthik (pilot_end_date). */
