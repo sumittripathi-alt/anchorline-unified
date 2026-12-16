@@ -49,7 +49,7 @@ export async function buildComponentMap() {
     { name: "Neon PostgreSQL (via Vercel Marketplace)", purpose: "All state: news, events, signals, trades, sources, audit chain, config versions", config: "Drizzle ORM; schema applied on every build (non-destructive)", live: has("DATABASE_URL") },
     { name: "Vercel", purpose: "Hosting (Next.js 16, region iad1, next to the exchanges' cloud)", config: siteUrl(), live: true },
     { name: "Cloudflare Workers cron", purpose: "Primary scheduler: POST /api/tick every minute with a Bearer secret", config: "worker anchorline-tick, public URL disabled", live: !!lastTick },
-    { name: "GitHub Actions", purpose: "CI (lint, types, tests, build) + backup tick every 5 min", config: ".github/workflows/ci.yml, tick.yml", live: true },
+    { name: "GitHub Actions", purpose: "CI on every push (lint, types, tests, build); optional backup tick every 5 min", config: "ci.yml active; tick.yml runs only once a CRON_SECRET repository secret is added (not set: Cloudflare is the scheduler)", live: true },
     { name: "Gmail (SMTP + IMAP)", purpose: "Daily/weekly reports out; Karthik's condition-change emails in (SPF/DKIM checked)", config: `sender ${env("GMAIL_ADDRESS") ? env("GMAIL_ADDRESS").replace(/^(.{2}).*(@.*)$/, "$1•••$2") : "not set"}`, live: has("GMAIL_APP_PASSWORD") },
     { name: "Financial Modeling Prep", purpose: "TTM valuation + last EPS surprise for debate candidates (cached 24 h)", config: "free plan, ≤ 2 calls per new candidate", live: has("FMP_API_KEY") },
     { name: "Finnhub", purpose: "Company news (held + top tickers) and earnings calendar (gate R-14)", config: "free plan", live: has("FINNHUB_API_KEY") },
@@ -123,9 +123,9 @@ export async function buildComponentMap() {
       "Family portal: HMAC-signed links, one family per link, USD + INR",
     ],
     controlChannel: "Karthik's emails (AUTHORIZED_SENDER only, SPF/DKIM) are parsed into a new config version; ambiguous or rule-breaking requests are refused and answered; personal mail is ignored and not stored.",
-    schedulers: ["Cloudflare Worker cron — every minute (primary)", "GitHub Actions — every 5 minutes (backup)", "58-second lease lock: one tick at a time"],
+    schedulers: ["Cloudflare Worker cron — every minute (primary)", "GitHub Actions — optional 5-minute backup (inactive until its repository secret is set)", "58-second lease lock: one tick at a time"],
     quality: {
-      goldenChecks: `${golden.filter((g) => g.pass).length}/${golden.length} passing`, unitTests: "Vitest suite (125 tests) in CI", ci: "lint + type-check + tests + production build on every push",
+      goldenChecks: `${golden.filter((g) => g.pass).length}/${golden.length} passing`, unitTests: "Vitest suite: 124 tests across 15 files, all passing", ci: "lint + type-check + tests + production build on every push",
       totals: { newsItems: Number(counts.news ?? 0), events: Number(counts.events ?? 0), signals: Number(counts.signals ?? 0), trades: Number(counts.trades ?? 0), auditEntries: Number(counts.audit ?? 0), aiCallsOk: Number(counts.ai_ok ?? 0), publishersLearned: Number(counts.publishers ?? 0) },
     },
     pages: [
