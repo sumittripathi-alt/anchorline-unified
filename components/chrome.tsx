@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
+import { Network,
   LayoutGrid, ArrowLeftRight, CalendarRange, Radio, SlidersHorizontal, Inbox, Coins, Gauge, HeartPulse, Sunrise,
   Crown, HelpCircle, FlaskConical, TestTubes, Search, Moon, Sun, Anchor, Menu, X, ShieldCheck, Sparkles, FileText, MessageSquare,
 } from "lucide-react";
@@ -34,6 +34,7 @@ export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
     { href: "/calibration", label: "Calibration", icon: Gauge },
     { href: "/selftest", label: "Self-test", icon: FlaskConical },
     { href: "/simulation", label: "Simulation Lab", icon: TestTubes },
+    { href: "/components", label: "Component Map", icon: Network },
     { href: "/why", label: "Why This Exists", icon: HelpCircle },
   ] },
 ];

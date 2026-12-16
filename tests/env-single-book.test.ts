@@ -30,8 +30,8 @@ describe("Single-Book (PILOT only) mode", () => {
 import { secretEnv } from "../lib/env";
 describe("secretEnv", () => {
   it("removes line breaks and spaces pasted into keys", () => {
-    process.env.__TEST_KEY = "  AQ.Ab8RN6\n_mKKt Fjsw \r\n";
-    expect(secretEnv("__TEST_KEY")).toBe("AQ.Ab8RN6_mKKtFjsw");
+    process.env.__TEST_KEY = "  dummyKEY12\n_abc def \r\n";
+    expect(secretEnv("__TEST_KEY")).toBe("dummyKEY12_abcdef");
     delete process.env.__TEST_KEY;
   });
 });
