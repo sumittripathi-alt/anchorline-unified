@@ -83,6 +83,17 @@ export async function runBook(book: Book, ctx: BookCtx, log: Log) {
     log(reason); out.notes.push("R-01b halt"); return out;
   }
   if (book.status === "halted" && book.haltedReason?.startsWith("R-01b")) await db().update(schema.books).set({ status: "scheduled", haltedReason: null }).where(eq(schema.books.id, id));
+  // Once per ET day per book: record that the paper-only guards passed, so the hash chain shows live activity before the first trade.
+  if (cfgCheck.ok) {
+    const gk = `guard_logged:${id}`; const today = etDate();
+    const prev = await kvGet<string>(gk);
+    if (prev?.value !== today) {
+      await safeAudit({ actor: "system", eventType: "ACCOUNT_GUARD_VERIFIED", entityType: "BOOK", entityId: id,
+        summary: `Book ${id}: paper account …${String(account.account_number ?? "").slice(-4)} (R-01b), paper endpoint (R-01), margin×1 / no-shorting (R-02) verified`,
+        payload: { book: id, day: today, accountSuffix: String(account.account_number ?? "").slice(-4) } });
+      await kvSet(gk, today);
+    }
+  }
   const equity = Number(account.equity); const cash = Number(account.cash); const lastEquity = Number(account.last_equity);
   const positions = await getPositions(id);
   const posBy = new Map(positions.map((p) => [p.symbol, p]));

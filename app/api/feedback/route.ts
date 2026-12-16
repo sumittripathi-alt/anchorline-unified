@@ -3,6 +3,7 @@ import { desc } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema } from "@/lib/db/client";
 import { recordAuditEvent } from "@/lib/audit/ledger";
+import { isAdmin } from "@/lib/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +30,10 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  // Writes go into the hash-chained audit ledger, so only a signed-in admin (CIO) may post.
+  if (!(await isAdmin())) {
+    return NextResponse.json({ ok: false, error: "Sign in at /admin to leave feedback." }, { status: 401 });
+  }
   try {
     const body = await req.json();
     const parsed = FeedbackInput.safeParse(body);

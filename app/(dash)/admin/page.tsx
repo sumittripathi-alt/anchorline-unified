@@ -1,7 +1,8 @@
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { createHmac, timingSafeEqual } from "crypto";
+import { timingSafeEqual } from "crypto";
+import { adminSign, isAdmin } from "@/lib/admin";
 import { env } from "@/lib/env";
 import { flags, setFlag, kvSet, audit } from "@/lib/store";
 import { PageHead, Card, Chip } from "@/components/ui";
@@ -9,14 +10,7 @@ import { PageHead, Card, Chip } from "@/components/ui";
 export const dynamic = "force-dynamic";
 export const metadata = { robots: { index: false } };
 
-const sign = () => createHmac("sha256", env("ADMIN_PASSWORD", "") + env("CRON_SECRET", "")).update("admin").digest("hex");
-
-async function isAdmin() {
-  if (!env("ADMIN_PASSWORD")) return false;
-  const c = (await cookies()).get("anc_admin")?.value ?? "";
-  const want = sign();
-  return c.length === want.length && timingSafeEqual(Buffer.from(c), Buffer.from(want));
-}
+const sign = adminSign;
 
 async function login(form: FormData) {
   "use server";
