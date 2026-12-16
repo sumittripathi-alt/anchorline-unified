@@ -6,9 +6,9 @@
 //  - treasury         CONTEXT US Treasury daily par yield curve (macro brief, Ask)
 //  - usaspending      CONTEXT Large federal contract awards (Ask, briefs; never a trade reason)
 //  - XBRL fundamentals (on demand, cached 24 h) → Bull/Bear debate context
-import { secUserAgent } from "../env";
+import { secUserAgent, secretEnv } from "../env";
 import { kvGet, kvSet } from "../store";
-import { asArray, fetchText, stripHtml, storeItems, txt, xml, type NewsItemIn } from "./common";
+import { asArray, fetchText, markSource, stripHtml, storeItems, txt, xml, type NewsItemIn } from "./common";
 import { cikMap, companyNames, guarded, nameMatcher } from "./feeds";
 
 const DAY = 86_400_000;
@@ -263,4 +263,46 @@ export async function fundamentals(ticker: string, budgetMs = 6000): Promise<Fun
   }
   await kvSet(key, out);
   return out;
+}
+
+// ---------------- Financial Modeling Prep (optional key, free plan: 250 calls/day) ----------------
+// Called only for debate candidates (score ≥ 60), cached 24 h per ticker → at most 2 calls per new ticker per day.
+// Uses the /stable endpoints (legacy /api/v3 needs a paid legacy subscription).
+export type FmpContext = { ticker: string; peTTM: number | null; netMarginTTM: number | null; debtToEquityTTM: number | null; lastEps: { date: string; actual: number | null; estimate: number | null; surprisePct: number | null } | null };
+
+export function fmpSurprise(rows: { date?: string; epsActual?: number | null; epsEstimated?: number | null }[]) {
+  const done = rows.filter((r) => r.date && r.epsActual !== null && r.epsActual !== undefined).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const r = done[0]; if (!r) return null;
+  const est = r.epsEstimated ?? null; const act = r.epsActual ?? null;
+  return { date: String(r.date), actual: act, estimate: est, surprisePct: act !== null && est !== null && est !== 0 ? +(((act - est) / Math.abs(est)) * 100).toFixed(1) : null };
+}
+
+export async function fmpContext(ticker: string): Promise<FmpContext | null> {
+  const key = secretEnv("FMP_API_KEY");
+  if (!key) return null;
+  const ck = `fmp:${ticker}`;
+  const c = await kvGet<FmpContext | null>(ck);
+  if (c && Date.now() - new Date(c.updatedAt).getTime() < DAY) return c.value;
+  const get = async (path: string) => JSON.parse(await fetchText(`https://financialmodelingprep.com/stable/${path}&apikey=${encodeURIComponent(key)}`, { Accept: "application/json" }, 5000)) as unknown;
+  try {
+    const [ratios, earnings] = await Promise.all([
+      get(`ratios-ttm?symbol=${encodeURIComponent(ticker)}`).catch(() => []),
+      get(`earnings?symbol=${encodeURIComponent(ticker)}&limit=6`).catch(() => []),
+    ]);
+    const r = (Array.isArray(ratios) ? ratios[0] : null) as Record<string, number> | null;
+    const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? +v.toFixed(3) : null);
+    const out: FmpContext = {
+      ticker,
+      peTTM: num(r?.priceToEarningsRatioTTM ?? r?.peRatioTTM),
+      netMarginTTM: num(r?.netProfitMarginTTM),
+      debtToEquityTTM: num(r?.debtToEquityRatioTTM ?? r?.debtEquityRatioTTM),
+      lastEps: fmpSurprise(Array.isArray(earnings) ? earnings as { date?: string; epsActual?: number | null; epsEstimated?: number | null }[] : []),
+    };
+    await kvSet(ck, out);
+    await markSource("fmp", true, 1);
+    return out;
+  } catch (e) {
+    await markSource("fmp", false, 0, (e as Error).message.replace(/apikey=[^&\s]+/gi, "apikey=***").slice(0, 160));
+    return null;
+  }
 }

@@ -8,7 +8,7 @@ import { bandAfterDowngrades } from "../rules/gates";
 import { horizonFor, type CalRow } from "../rules/horizon";
 import { ambiguousTickerOk, isAmbiguousTicker, writtenAsTicker } from "../rules/tickers";
 import { rulesRead, quoteFound, INJECTION_RE, POSITIVE_TYPES, DEFAULT_WEIGHTS, family, type EventRead } from "../rules/read";
-import { fundamentals } from "../sources/extra";
+import { fundamentals, fmpContext } from "../sources/extra";
 import { scoreSignal, bandFor, biggestGap, NEAR_MISS_BAND, type Band } from "../rules/score";
 import { generateJson, MODEL_ID } from "../ai/client";
 import { runAdversarialDebate, boundedDelta, linkDebate } from "../ai/debate";
@@ -321,11 +321,12 @@ export async function produceSignals(ctx: SignalCtx, maxReads = 20, budgetMs = 2
     if (parts.total >= DEBATE_MIN_SCORE && primarySrc.status !== "red_flag") {
       try {
         // SEC XBRL financials (cached 24 h, 6 s budget) give the debate the company's size; null on any failure.
-        const fin = useAi ? await fundamentals(ev.ticker).catch(() => null) : null;
+        const [fin, val] = useAi ? await Promise.all([fundamentals(ev.ticker).catch(() => null), fmpContext(ev.ticker).catch(() => null)]) : [null, null];
         const d = await runAdversarialDebate({
           ticker: ev.ticker, company: u.asset.name, headline: item.headline, quote: read.key_quote ?? item.headline,
           eventType: read.event_type, sourceKey: primarySrc.key, sourceTrust: trust, baseScore: parts.total,
           priceChangePct: movePct, vix: macro?.vix ?? null, aiEnabled: useAi,
+          valuation: val ? { peTTM: val.peTTM, netMarginTTM: val.netMarginTTM, debtToEquityTTM: val.debtToEquityTTM, lastEps: val.lastEps } : null,
           fundamentals: fin ? { asOf: fin.asOf, revenue: fin.revenue, netIncome: fin.netIncome, cash: fin.cash, longTermDebt: fin.longTermDebt } : null,
         });
         const delta = boundedDelta(d.debate.synthesis.confidenceDelta);

@@ -57,3 +57,15 @@ describe("ClinicalTrials.gov query", () => {
     expect(u).toContain("AREA[LastUpdatePostDate]RANGE[2026-12-13,MAX]");
   });
 });
+
+import { fmpSurprise } from "../lib/sources/extra";
+describe("FMP EPS surprise", () => {
+  it("uses the latest reported quarter and computes surprise %", () => {
+    expect(fmpSurprise([
+      { date: "2027-01-28", epsActual: null, epsEstimated: 2.1 },
+      { date: "2026-10-30", epsActual: 1.65, epsEstimated: 1.5 },
+      { date: "2026-07-31", epsActual: 1.4, epsEstimated: 1.45 },
+    ])).toEqual({ date: "2026-10-30", actual: 1.65, estimate: 1.5, surprisePct: 10 });
+    expect(fmpSurprise([])).toBeNull();
+  });
+});

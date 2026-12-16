@@ -23,6 +23,7 @@ export const CHANNELS: { channel: string; label: string; tier: "A" | "B" | "C"; 
   { channel: "clinical_trials", label: "ClinicalTrials.gov (late-stage trial stops)", tier: "A", role: "context", url: "https://clinicaltrials.gov/data-api/api", why: "Gate R-X10: no new buys for 3 days when an industry-sponsored Phase 2/3 trial is terminated, suspended or withdrawn." },
   { channel: "treasury", label: "US Treasury daily yield curve", tier: "A", role: "context", url: "https://home.treasury.gov/resource-center/data-chart-center/interest-rates", why: "Macro context (10y, 2y, curve inversion) for briefs and Ask; never a trade reason." },
   { channel: "usaspending", label: "USAspending.gov federal awards", tier: "A", role: "context", url: "https://api.usaspending.gov", why: "Large ($100M+) federal contract awards for context; lags the company announcement, so never a trade reason." },
+  { channel: "fmp", label: "Financial Modeling Prep (valuation, EPS surprise)", tier: "B", role: "context", url: "https://site.financialmodelingprep.com/developer/docs", why: "Optional key. Called only for debate candidates (score ≥ 60), cached 24 h: TTM P/E, net margin, debt/equity and last EPS surprise for the Bull/Bear debate." },
   { channel: "fx", label: "Frankfurter (ECB USD→INR)", tier: "A", role: "context", url: "https://www.frankfurter.app", why: "₹ figures for families and costs." },
 ];
 
@@ -38,7 +39,6 @@ export const CONSIDERED_NOT_USED: { name: string; why: string }[] = [
   { name: "Yahoo / Google News scraping", why: "Terms of service and aggregator duplicates of the same story." },
   { name: "GDELT", why: "Too noisy and slow for trading." },
   { name: "Wikipedia pageviews", why: "Deferred: mapping a ticker to the right Wikipedia article by name is error-prone, and a wrong match would add false attention points to a score. Score part stays 0, labelled." },
-  { name: "Financial Modeling Prep", why: "Needs a key and caps at 250 calls/day; SEC XBRL gives the same filed fundamentals free and key-less." },
 ];
 
 const KNOWN_PUBLISHER_TIER: Record<string, "A" | "B" | "C"> = {

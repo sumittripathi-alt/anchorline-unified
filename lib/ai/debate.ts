@@ -48,7 +48,7 @@ Given a verified news catalyst, verbatim quote, and market snapshot, return STRI
 - bearCase: thesis, 2-3 concrete downside/execution risks (gap fade, priced-in move, sector drag, 3-day horizon risk), riskSeverity (low|medium|high)
 - synthesis: verdict (PROCEED|CAUTION|REJECT), confidenceDelta (-8 to +8 integer adjustment to base score), summary, whatIfNothing (1-2 sentences explaining expected opportunity cost vs. capital preservation if we pass)
 
-If "fundamentals" (latest SEC XBRL filing: revenue, netIncome, cash, longTermDebt in USD, asOf date) is present, you may use it to judge whether the catalyst is material relative to the company's size; if it is null, do not assume any figures.
+If "fundamentals" (latest SEC XBRL filing: revenue, netIncome, cash, longTermDebt in USD, asOf date) is present, you may use it to judge whether the catalyst is material relative to the company's size; if it is null, do not assume any figures. "valuation" (TTM P/E, net margin, debt/equity, last EPS actual vs estimate) may also be present; use it to judge priced-in risk, and never assume values that are null.
 Never invent numbers not present in the input. Keep every field crisp and institutional.`;
 
 export function deterministicDebateFallback(input: {
@@ -116,6 +116,8 @@ export async function runAdversarialDebate(input: {
   vix?: number | null;
   /** Latest SEC-filed financials (XBRL), or null when unavailable. */
   fundamentals?: { asOf: string | null; revenue: number | null; netIncome: number | null; cash: number | null; longTermDebt: number | null } | null;
+  /** FMP valuation + last EPS surprise, or null when no key / unavailable. */
+  valuation?: { peTTM: number | null; netMarginTTM: number | null; debtToEquityTTM: number | null; lastEps: { date: string; actual: number | null; estimate: number | null; surprisePct: number | null } | null } | null;
   /** false → skip the model entirely and use the deterministic committee (AI flag off / rules-only mode). */
   aiEnabled?: boolean;
 }): Promise<{ debate: DebateOutput; mode: "ai" | "deterministic"; costUsd: number; debateId: number | null }> {
@@ -129,6 +131,7 @@ export async function runAdversarialDebate(input: {
     priceChangePct: input.priceChangePct ?? null,
     vix: input.vix ?? null,
     fundamentals: input.fundamentals ?? null,
+    valuation: input.valuation ?? null,
     headline: input.headline,
     verifiedQuote: input.quote,
   });
