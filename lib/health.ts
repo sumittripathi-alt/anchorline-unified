@@ -27,7 +27,7 @@ export async function healthSnapshot() {
     let marketDay = false;
     try { marketDay = isTradingDay(await getCalendar(), etDate()); } catch { /* ignore */ }
     const stale = minutesAgo(lastTickAt) > (marketDay ? 10 : 30);
-    items.push({ name: "Scheduler", ok: !stale && !!lastTickAt, detail: lastTickAt ? `last tick ${Math.round(minutesAgo(lastTickAt))} min ago · ${Object.entries(bySrc).map(([k, v]) => `${k === "github" ? "github (backup — GitHub may delay scheduled runs)" : k}: ${Math.round(minutesAgo(v))}m`).join(" · ")}` : "no ticks yet — set up cron-job.org (README)", severity: "red" });
+    items.push({ name: "Scheduler", ok: !stale && !!lastTickAt, detail: lastTickAt ? `last tick ${Math.round(minutesAgo(lastTickAt))} min ago · ${Object.entries(bySrc).map(([k, v]) => `${k === "github" ? "github (backup — GitHub may delay scheduled runs)" : k}: ${Math.round(minutesAgo(v))}m`).join(" · ")}` : "no ticks yet — check the Cloudflare Worker cron (anchorline-tick)", severity: "red" });
     const lastErr = ticks.find((t) => t.status === "error");
     items.push({ name: "Last tick status", ok: ticks[0]?.status !== "error", detail: `${ticks[0]?.status ?? "—"}${lastErr ? ` · last error tick #${lastErr.id} ${Math.round(minutesAgo(lastErr.startedAt))} min ago` : ""}`, severity: "amber" });
   } catch (e) { items.push({ name: "Database", ok: false, detail: (e as Error).message, severity: "red" }); bySrc = {}; }
@@ -63,7 +63,11 @@ export async function healthSnapshot() {
     const since = new Date(Date.now() - 24 * 3600_000);
     const ai = await db().select({ total: sql<number>`count(*)`, failed: sql<number>`sum(case when ok then 0 else 1 end)` }).from(schema.aiCalls).where(gte(schema.aiCalls.at, since));
     const tot = Number(ai[0]?.total ?? 0), failed = Number(ai[0]?.failed ?? 0);
-    items.push({ name: "AI calls (24 h)", ok: tot === 0 || failed / tot < 0.3, detail: `${tot} calls · ${failed} failed`, severity: "amber" });
+    const lastErr = await db().select({ error: schema.aiCalls.error, model: schema.aiCalls.model, at: schema.aiCalls.at }).from(schema.aiCalls).where(sql`${schema.aiCalls.ok} = false`).orderBy(sql`${schema.aiCalls.at} desc`).limit(1);
+    const le = lastErr[0];
+    // Show the newest failure so key/model problems are visible without DB access; strip anything key-like.
+    const leText = le?.error ? ` · last error (${le.model ?? "?"}, ${Math.round(minutesAgo(le.at as Date))}m ago): ${le.error.replace(/(key|token)=[^&\s]+/gi, "$1=***").replace(/AIza[\w-]{20,}|sk-[\w-]{20,}/g, "***").slice(0, 200)}` : "";
+    items.push({ name: "AI calls (24 h)", ok: tot === 0 || failed / tot < 0.3, detail: `${tot} calls · ${failed} failed${leText}`, severity: "amber" });
     for (const r of await reportStatus()) {
       const lastOk = !r.last || r.last.status === "sent";
       items.push({ name: `Daily report · ${r.name}`, ok: lastOk, severity: "amber",

@@ -100,7 +100,7 @@ export default async function HealthPage() {
         </ul>
       </Card>
       <div className="grid gap-5 lg:grid-cols-2">
-        <Card title="Recent ticks" sub="One tick at a time (lease lock); cron-job.org every minute, GitHub Actions every 5 min as backup">
+        <Card title="Recent ticks" sub="One tick at a time (lease lock); Cloudflare Worker every minute, GitHub Actions every 5 min as backup">
           <table className="tbl-plain">
             <thead><tr><th>#</th><th>Started</th><th>Source</th><th>Status</th><th>Duration</th></tr></thead>
             <tbody>{ticks.map((t) => <tr key={t.id}><td>{t.id}</td><td className="whitespace-nowrap">{fmtIst(t.startedAt)}</td><td>{t.src}</td><td><Chip tone={t.status === "ok" ? "good" : t.status === "error" ? "bad" : t.status === "skipped" ? undefined : "warn"}>{t.status}</Chip></td><td className="tnum">{t.finishedAt ? `${((+new Date(t.finishedAt) - +new Date(t.startedAt!)) / 1000).toFixed(1)} s` : "—"}</td></tr>)}</tbody>

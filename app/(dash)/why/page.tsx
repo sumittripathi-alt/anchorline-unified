@@ -33,7 +33,7 @@ export default function WhyPage() {
       <div className="grid gap-5 lg:grid-cols-2">
         <Card title="How it works, in six boxes">
           <ol className="space-y-2.5 text-[14px]">
-            <li><b>1 · Trigger.</b> A scheduler tick every minute (cron-job.org, with GitHub Actions as backup) and every inbound email.</li>
+            <li><b>1 · Trigger.</b> A scheduler tick every minute (Cloudflare Worker cron, with GitHub Actions as backup) and every inbound email.</li>
             <li><b>2 · Collect.</b> Filings, press wires and news from {CHANNELS.filter((c) => c.role === "trade").length} trade feeds plus context feeds (earnings, VIX, FX, Fed).</li>
             <li><b>3 · Rules decide.</b> Cluster duplicates, filter the universe, score 0–100, run 15 risk gates, size, place a bracket order with stop and target held at the broker.</li>
             <li><b>4 · AI reads and explains.</b> Gemini Flash reads each event (strict JSON, verbatim quote verified), interprets emails, and writes reasons in plain words. It never places an order.</li>
