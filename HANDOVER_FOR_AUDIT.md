@@ -8,7 +8,7 @@ Autonomous, news-driven **US equities paper-trading** platform. Paper only (Alpa
 - Stack: Next.js 16.5.1 (App Router, Turbopack), React 19, Tailwind 4, Drizzle ORM 0.45 on Neon Postgres, deployed on Vercel (`iad1`).
 - Every minute a scheduler POSTs `/api/tick` (Bearer `CRON_SECRET`). Each tick: ingest news feeds → cluster events → score signals (rules R-01..R-17) → Bull/Bear AI debate for score ≥ 60 (bounded ±8 adjustment, never overrides rules) → bracket orders on Alpaca paper → hash-chained audit ledger.
 - Two books: **PILOT** (graded, `P`) and **PRACTICE** (`X`), each a separate Alpaca paper account.
-- AI: Gemini direct (`gemini-2.5-flash`), OpenRouter fallback on 404/429/503, rules-only if both fail.
+- AI: Gemini direct (`gemini-3.5-flash`), OpenRouter fallback on 404/429/503, rules-only if both fail.
 
 ## 2. Where everything lives
 | Thing | Location |

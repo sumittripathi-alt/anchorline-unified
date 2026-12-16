@@ -35,7 +35,7 @@ describe("audit hash chain", () => {
 import { isFallbackError, MODEL_ID } from "../lib/ai/client";
 describe("AI client fallback", () => {
   it("defaults to a stable flash model", () => {
-    if (!process.env.GEMINI_MODEL) expect(MODEL_ID).toBe("gemini-2.5-flash");
+    if (!process.env.GEMINI_MODEL) expect(MODEL_ID).toBe("gemini-3.5-flash");
   });
   it("falls back only on 404 / 429 / 503-style errors", () => {
     expect(isFallbackError('{"error":{"code":429,"status":"RESOURCE_EXHAUSTED"}}')).toBe(true);

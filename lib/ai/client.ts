@@ -10,7 +10,7 @@ import { eq } from "drizzle-orm";
 import { istDate } from "../time";
 
 // Safe default: a stable, generally-available Flash model. Override with GEMINI_MODEL (must still be a "flash" id).
-export const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
+export const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
 export const MODEL_ID = env("GEMINI_MODEL", DEFAULT_GEMINI_MODEL) || DEFAULT_GEMINI_MODEL;
 if (!MODEL_ID.includes("flash")) throw new Error(`Model guard: "${MODEL_ID}" is not a flash model`);
 

@@ -21,9 +21,9 @@ Every variable name below is exactly what the code reads (`lib/env.ts`). Generat
 | `ALPACA_PILOT_KEY_ID` / `ALPACA_PILOT_SECRET_KEY` | graded PILOT paper account (number must start `PA`) |
 | `ALPACA_PRACTICE_KEY_ID` / `ALPACA_PRACTICE_SECRET_KEY` | optional — leave **both** blank for Single-Book (PILOT only) mode; if set, must be a *different* paper account |
 | `GEMINI_API_KEY` | Google AI Studio key |
-| `GEMINI_MODEL` | `gemini-2.5-flash` (default if unset) |
+| `GEMINI_MODEL` | `gemini-3.5-flash` (default if unset) |
 | `OPENROUTER_API_KEY` | optional fallback on Gemini 404/429/503 |
-| `OPENROUTER_MODEL` | `google/gemini-2.5-flash` (default) |
+| `OPENROUTER_MODEL` | `google/gemini-3.5-flash` (default) |
 | `AI_COST_CEILING_USD` / `ASK_DAILY_COST_CEILING_USD` | `3` / `1` |
 | `GMAIL_ADDRESS` / `GMAIL_APP_PASSWORD` | sender mailbox + 16-char App Password (2FA on) |
 | `AUTHORIZED_SENDER` | Karthik's address — the only one that can change conditions |
