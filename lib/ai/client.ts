@@ -4,7 +4,7 @@ import { GoogleGenAI } from "@google/genai";
 import { sql } from "drizzle-orm";
 import type { z } from "zod";
 import { db, schema } from "../db/client";
-import { env, siteUrl } from "../env";
+import { secretEnv, env, siteUrl } from "../env";
 import { sha } from "../sources/common";
 import { eq } from "drizzle-orm";
 import { istDate } from "../time";
@@ -16,7 +16,7 @@ if (!MODEL_ID.includes("flash")) throw new Error(`Model guard: "${MODEL_ID}" is 
 
 // Optional fallback when Gemini Direct answers 404 (model gone), 429 (rate/quota) or 503 (overloaded).
 export const OPENROUTER_MODEL = env("OPENROUTER_MODEL", `google/${DEFAULT_GEMINI_MODEL}`) || `google/${DEFAULT_GEMINI_MODEL}`;
-export const openRouterEnabled = () => !!env("OPENROUTER_API_KEY");
+export const openRouterEnabled = () => !!secretEnv("OPENROUTER_API_KEY");
 
 // USD per 1M tokens. Estimated list prices for the configured model (thinking tokens billed as output).
 export const PRICING = MODEL_ID.includes("2.5-flash")
@@ -30,7 +30,7 @@ export const SYSTEM_GUARD =
 let _ai: GoogleGenAI | null = null;
 function ai() {
   if (!_ai) {
-    const key = env("GEMINI_API_KEY");
+    const key = secretEnv("GEMINI_API_KEY");
     if (!key) throw new Error("GEMINI_API_KEY missing");
     _ai = new GoogleGenAI({ apiKey: key });
   }
@@ -107,7 +107,7 @@ async function callOpenRouter(c: ModelCall): Promise<ModelReply> {
   const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${env("OPENROUTER_API_KEY")}`,
+      Authorization: `Bearer ${secretEnv("OPENROUTER_API_KEY")}`,
       "Content-Type": "application/json",
       "HTTP-Referer": siteUrl(),
       "X-Title": "Anchorline Capital",

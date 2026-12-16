@@ -66,7 +66,7 @@ export async function healthSnapshot() {
     const lastErr = await db().select({ error: schema.aiCalls.error, model: schema.aiCalls.model, at: schema.aiCalls.at }).from(schema.aiCalls).where(sql`${schema.aiCalls.ok} = false`).orderBy(sql`${schema.aiCalls.at} desc`).limit(1);
     const le = lastErr[0];
     // Show the newest failure so key/model problems are visible without DB access; strip anything key-like.
-    const leText = le?.error ? ` · last error (${le.model ?? "?"}, ${Math.round(minutesAgo(le.at as Date))}m ago): ${le.error.replace(/(key|token)=[^&\s]+/gi, "$1=***").replace(/AIza[\w-]{20,}|sk-[\w-]{20,}/g, "***").slice(0, 200)}` : "";
+    const leText = le?.error ? ` · last error (${le.model ?? "?"}, ${Math.round(minutesAgo(le.at as Date))}m ago): ${le.error.replace(/"[^"]*"/g, '"***"').replace(/'[^']*'/g, "'***'").replace(/[A-Za-z0-9._~+\/=-]{20,}/g, "***").slice(0, 200)}` : "";
     items.push({ name: "AI calls (24 h)", ok: tot === 0 || failed / tot < 0.3, detail: `${tot} calls · ${failed} failed${leText}`, severity: "amber" });
     for (const r of await reportStatus()) {
       const lastOk = !r.last || r.last.status === "sent";

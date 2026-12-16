@@ -26,3 +26,12 @@ describe("Single-Book (PILOT only) mode", () => {
     expect(missingEnv()).toContain("ALPACA_PRACTICE_SECRET_KEY");
   });
 });
+
+import { secretEnv } from "../lib/env";
+describe("secretEnv", () => {
+  it("removes line breaks and spaces pasted into keys", () => {
+    process.env.__TEST_KEY = "  AQ.Ab8RN6\n_mKKt Fjsw \r\n";
+    expect(secretEnv("__TEST_KEY")).toBe("AQ.Ab8RN6_mKKtFjsw");
+    delete process.env.__TEST_KEY;
+  });
+});

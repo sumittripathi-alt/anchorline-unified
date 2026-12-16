@@ -3,7 +3,7 @@ import { desc, eq } from "drizzle-orm";
 import { db, schema } from "../db/client";
 import { sql } from "drizzle-orm";
 import { haltBlocks } from "../rules/gates";
-import { env } from "../env";
+import { env, secretEnv } from "../env";
 import { kvGet, kvSet } from "../store";
 import { addDays, etDate } from "../time";
 import { fetchText, markSource, storeItems, type NewsItemIn } from "./common";
@@ -11,7 +11,7 @@ import { dailyBars, snapshots } from "../alpaca/data";
 
 const FH = "https://finnhub.io/api/v1";
 async function fh<T>(path: string): Promise<T> {
-  const key = env("FINNHUB_API_KEY");
+  const key = secretEnv("FINNHUB_API_KEY");
   if (!key) throw new Error("FINNHUB_API_KEY missing");
   const sep = path.includes("?") ? "&" : "?";
   return JSON.parse(await fetchText(`${FH}${path}${sep}token=${key}`, {}, 10000)) as T;
@@ -122,7 +122,7 @@ export async function refreshFx() {
 
 // ---------------- FRED + regime (R-15) ----------------
 async function fred<T>(path: string): Promise<T> {
-  const key = env("FRED_API_KEY");
+  const key = secretEnv("FRED_API_KEY");
   if (!key) throw new Error("FRED_API_KEY missing");
   return JSON.parse(await fetchText(`https://api.stlouisfed.org/fred/${path}&api_key=${key}&file_type=json`, {}, 10000)) as T;
 }

@@ -26,6 +26,11 @@ export function env(name: string, fallback = ""): string {
   return v === undefined || v === "" ? fallback : v.trim();
 }
 
+/** API keys/tokens: remove ALL whitespace (a key pasted with a line break otherwise breaks every request header). */
+export function secretEnv(name: string): string {
+  return env(name).replace(/\s+/g, "");
+}
+
 /** Single-Book mode: no PRACTICE keys → only the PILOT book runs, and practice-only settings become optional. */
 export function singleBookMode() {
   return !env("ALPACA_PRACTICE_KEY_ID") && !env("ALPACA_PRACTICE_SECRET_KEY");
